@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Profile Card</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #profileCard {
+      max-width: 300px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    #profileImage {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .active-status {
+      background-color: #c8f7c5;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="profileCard">
+    <img id="profileImage" src="https://placehold.co/100x100" alt="Profile picture">
+    <h2 id="profileName">John Doe</h2>
+    <p id="profileRole">Software Developer</p>
+    <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+    <button id="updateNameBtn">Update Name</button>
+    <button id="updateRoleBtn">Update Role</button>
+    <button id="toggleStatusBtn">Toggle Active Status</button>
+    <button id="changeImageBtn">Change Image</button>
+  </div>
+
+  <script>
+  
+    const profileCard = document.getElementById("profileCard");
+    const profileImage = document.getElementById("profileImage");
+    const profileName = document.getElementById("profileName");
+    const profileRole = document.getElementById("profileRole");
+
+    const updateNameBtn = document.getElementById("updateNameBtn");
+    const updateRoleBtn = document.getElementById("updateRoleBtn");
+    const toggleStatusBtn = document.getElementById("toggleStatusBtn");
+    const changeImageBtn = document.getElementById("changeImageBtn");
+
+    updateNameBtn.addEventListener("click", function () {
+      const newName = prompt("Enter a new name:");
+
+      if (newName) {
+        profileName.textContent = newName;
+      }
+    });
+
+    updateRoleBtn.addEventListener("click", function () {
+      const newRole = prompt("Enter a new role:");
+
+      if (newRole) {
+        profileRole.textContent = newRole;
+      }
+    });
+
+    toggleStatusBtn.addEventListener("click", function () {
+      profileCard.classList.toggle("active-status");
+    });
+
+    changeImageBtn.addEventListener("click", function () {
+      const newImageUrl = prompt("Enter a new image URL:");
+
+      if (newImageUrl) {
+        profileImage.src = newImageUrl;
+      }
+    });
+  </script>
+
+</body>
+</html>
